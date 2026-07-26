@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R.MA Ristorante · Pizzeria — Mortara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black: #0d0c0b;
+    --charcoal: #17140f;
+    --charcoal-2: #1f1a13;
+    --cream: #f3ede0;
+    --cream-dim: #c9c0ac;
+    --gold: #c9a24b;
+    --gold-bright: #e6c878;
+    --wine: #7a2222;
+    --line: rgba(201,162,75,0.25);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--black);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1.4rem clamp(1.2rem, 4vw, 3.5rem);
+    background:linear-gradient(to bottom, rgba(13,12,11,0.92), rgba(13,12,11,0));
+    transition:background 0.3s ease, padding 0.3s ease;
+  }
+  header.scrolled{
+    background:rgba(13,12,11,0.92);
+    backdrop-filter:blur(8px);
+    padding:0.9rem clamp(1.2rem, 4vw, 3.5rem);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.25rem;
+    letter-spacing:0.03em;
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .brand .dot{color:var(--gold);}
+  nav ul{
+    display:flex;
+    gap:2.4rem;
+    list-style:none;
+  }
+  nav a{
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+    color:var(--cream-dim);
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav a:hover{color:var(--cream);}
+  nav a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:1px;
+    background:var(--gold);
+    transition:width 0.25s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-toggle{display:none;}
+
+  @media (max-width:760px){
+    .brand{font-size:1rem;}
+    .brand span:nth-child(3){display:none;}
+    nav ul{display:none;}
+    .nav-toggle{
+      display:block;
+      background:none;border:1px solid var(--line);
+      color:var(--gold);
+      font-family:'IBM Plex Mono',monospace;
+      font-size:0.7rem;
+      letter-spacing:0.15em;
+      padding:0.5rem 0.9rem;
+      cursor:pointer;
+    }
+    nav.open ul{
+      display:flex;
+      flex-direction:column;
+      position:absolute;
+      top:56px; right:1.2rem;
+      background:var(--charcoal);
+      border:1px solid var(--line);
+      padding:1.2rem 1.6rem;
+      gap:1rem;
+    }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    padding:8rem 1.5rem 4rem;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(201,162,75,0.10), transparent 60%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.015) 0 2px, transparent 2px 90px),
+      var(--black);
+    overflow:hidden;
+  }
+
+  .seal{
+    width:132px; height:132px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    margin-bottom:2.2rem;
+    animation:fadeUp 1s ease both;
+  }
+  .seal::before{
+    content:"";
+    position:absolute;
+    inset:8px;
+    border:1px solid var(--line);
+    border-radius:50%;
+  }
+  .seal-text{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.58rem;
+    letter-spacing:0.22em;
+    color:var(--gold);
+    text-align:center;
+    line-height:1.9;
+  }
+
+  .hero h1{
+    font-size:clamp(2.8rem, 8vw, 6.2rem);
+    line-height:0.98;
+    animation:fadeUp 1s ease 0.15s both;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold-bright);
+  }
+  .hero p{
+    margin-top:1.4rem;
+    max-width:34ch;
+    color:var(--cream-dim);
+    font-size:1.05rem;
+    animation:fadeUp 1s ease 0.3s both;
+  }
+  .hero .cta-row{
+    margin-top:2.6rem;
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+    justify-content:center;
+    animation:fadeUp 1s ease 0.45s both;
+  }
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    padding:0.95rem 1.9rem;
+    border:1px solid var(--gold);
+    color:var(--cream);
+    display:inline-block;
+    transition:background 0.25s ease, color 0.25s ease;
+  }
+  .btn:hover{background:var(--gold); color:var(--black);}
+  .btn-solid{
+    background:var(--gold);
+    color:var(--black);
+  }
+  .btn-solid:hover{background:var(--gold-bright); border-color:var(--gold-bright);}
+
+  .scroll-hint{
+    position:absolute;
+    bottom:2rem;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.2em;
+    color:var(--cream-dim);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .scroll-hint .line{
+    width:1px; height:34px;
+    background:linear-gradient(var(--gold), transparent);
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:0.3;}
+    50%{opacity:1;}
+  }
+
+  /* ---------- Section shell ---------- */
+  section{
+    padding:7rem clamp(1.2rem, 6vw, 6rem);
+    position:relative;
+  }
+  .section-head{
+    margin-bottom:3.2rem;
+  }
+  .section-head .eyebrow{margin-bottom:0.8rem; display:block;}
+  .section-head h2{
+    font-size:clamp(2rem, 4vw, 3rem);
+  }
+  .rule{
+    width:100%;
+    height:1px;
+    background:var(--line);
+  }
+
+  /* ---------- Chi siamo ---------- */
+  .about{
+    background:var(--charcoal);
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:4rem;
+    align-items:center;
+  }
+  .about p{
+    color:var(--cream-dim);
+    max-width:52ch;
+    margin-bottom:1.2rem;
+  }
+  .about-panel{
+    border:1px solid var(--line);
+    padding:2.4rem;
+    background:var(--charcoal-2);
+    position:relative;
+  }
+  .about-panel::before{
+    content:"";
+    position:absolute;
+    top:-1px;left:-1px;
+    width:26px;height:26px;
+    border-top:1px solid var(--gold);
+    border-left:1px solid var(--gold);
+  }
+  .about-panel::after{
+    content:"";
+    position:absolute;
+    bottom:-1px;right:-1px;
+    width:26px;height:26px;
+    border-bottom:1px solid var(--gold);
+    border-right:1px solid var(--gold);
+  }
+  .about-stat{
+    display:flex;
+    justify-content:space-between;
+    padding:0.9rem 0;
+    border-bottom:1px dashed var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+  }
+  .about-stat:last-child{border-bottom:none;}
+  .about-stat span:first-child{color:var(--cream-dim);}
+  .about-stat span:last-child{color:var(--gold-bright);}
+
+  @media (max-width:860px){
+    .about{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Menu ---------- */
+  .menu-tabs{
+    display:flex;
+    gap:0.6rem;
+    flex-wrap:wrap;
+    margin-bottom:2.8rem;
+  }
+  .menu-tab{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.08em;
+    padding:0.6rem 1.1rem;
+    border:1px solid var(--line);
+    color:var(--cream-dim);
+    cursor:pointer;
+    background:transparent;
+    transition:all 0.2s ease;
+  }
+  .menu-tab.active, .menu-tab:hover{
+    border-color:var(--gold);
+    color:var(--gold-bright);
+  }
+  .menu-group{display:none;}
+  .menu-group.active{display:block; animation:fadeUp 0.5s ease both;}
+
+  .menu-item{
+    display:flex;
+    align-items:baseline;
+    gap:0.6rem;
+    padding:1.15rem 0;
+    border-bottom:1px solid var(--line);
+  }
+  .menu-item .name{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:1.15rem;
+    white-space:nowrap;
+  }
+  .menu-item .desc{
+    color:var(--cream-dim);
+    font-size:0.88rem;
+    flex:1;
+  }
+  .menu-item .leader{
+    flex:1;
+    border-bottom:1px dotted var(--line);
+    margin:0 0.4rem;
+    transform:translateY(-4px);
+  }
+  .menu-item .price{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--gold-bright);
+    font-size:1rem;
+    white-space:nowrap;
+    text-align:right;
+  }
+  .menu-item .price small{
+    display:block;
+    font-size:0.68rem;
+    color:var(--cream-dim);
+    font-weight:400;
+    margin-top:2px;
+  }
+  @media (max-width:600px){
+    .menu-item{flex-wrap:wrap;}
+    .menu-item .leader{display:none;}
+    .menu-item .desc{flex-basis:100%; order:3;}
+  }
+
+  /* ---------- Gallery / signature strip ---------- */
+  .strip{
+    background:var(--black);
+    padding:5rem clamp(1.2rem, 6vw, 6rem);
+    text-align:center;
+  }
+  .strip-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    margin-top:2.5rem;
+  }
+  .strip-cell{
+    background:var(--charcoal);
+    aspect-ratio:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:1.5rem;
+  }
+  .strip-cell svg{width:44px; height:44px; opacity:0.85;}
+  @media (max-width:700px){
+    .strip-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* ---------- Info ---------- */
+  .info{
+    background:var(--charcoal);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    border-top:1px solid var(--line);
+  }
+  .info-col{
+    padding:5rem clamp(1.2rem, 5vw, 4rem);
+  }
+  .info-col:first-child{border-right:1px solid var(--line);}
+  .info-row{
+    display:flex;
+    justify-content:space-between;
+    padding:0.85rem 0;
+    border-bottom:1px dashed var(--line);
+    font-size:0.95rem;
+  }
+  .info-row span:first-child{color:var(--cream-dim); font-family:'IBM Plex Mono', monospace; font-size:0.8rem; letter-spacing:0.05em;}
+  .map-frame{
+    margin-top:1.6rem;
+    border:1px solid var(--line);
+    height:220px;
+    overflow:hidden;
+  }
+  .map-frame iframe{width:100%; height:100%; border:0; filter:grayscale(1) invert(0.92) contrast(0.9);}
+
+  @media (max-width:860px){
+    .info{grid-template-columns:1fr;}
+    .info-col:first-child{border-right:none; border-bottom:1px solid var(--line);}
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:3rem clamp(1.2rem, 6vw, 6rem);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:1rem;
+    border-top:1px solid var(--line);
+    font-size:0.8rem;
+    color:var(--cream-dim);
+  }
+  footer .brand{font-size:1rem;}
+
+  .to-top{
+    color:var(--gold);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.1em;
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="brand"><span>R.MA</span><span class="dot">·</span><span>RISTORANTE PIZZERIA</span></div>
+  <nav id="mainNav">
+    <ul>
+      <li><a href="#chi-siamo">Chi siamo</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#galleria">Galleria</a></li>
+      <li><a href="#info">Dove siamo</a></li>
+    </ul>
+  </nav>
+  <button class="nav-toggle" id="navToggle">MENU</button>
+</header>
+
+<section class="hero">
+  <div class="seal">
+    <div class="seal-text">R.MA<br>· DAL 1986 ·<br>MORTARA</div>
+  </div>
+  <h1 class="display">Cucina <em>mediterranea</em><br>e pizza al forno a legna</h1>
+  <p>Dal 1986 la famiglia Spoletta vi accoglie a Mortara con piatti di terra e di mare, e pizze cotte nel forno a legna.</p>
+  <div class="cta-row">
+    <a href="tel:+390000000000" class="btn btn-solid">Chiama e ordina</a>
+    <a href="#menu" class="btn">Guarda il menu</a>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><span class="line"></span></div>
+</section>
+
+<section class="about" id="chi-siamo">
+  <div>
+    <span class="eyebrow">La nostra storia</span>
+    <h2>Dal 1986,<br>una famiglia.</h2>
+    <p>R.MA Ristorante Pizzeria, della famiglia Spoletta, fa del suo meglio da quasi quarant'anni per far trascorrere ai propri ospiti il tempo all'insegna del buon cibo, in un'atmosfera familiare.</p>
+    <p>Proponiamo una cucina mediterranea, di terra e di mare, e pizze cotte nel forno a legna. Vi aspettiamo a Mortara — buon appetito!</p>
+  </div>
+  <div class="about-panel">
+    <div class="about-stat"><span>Dal</span><span>1986</span></div>
+    <div class="about-stat"><span>Cucina</span><span>Mediterranea, terra e mare</span></div>
+    <div class="about-stat"><span>Cottura pizze</span><span>Forno a legna</span></div>
+    <div class="about-stat"><span>Chiuso</span><span>Mercoledì</span></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="section-head">
+    <span class="eyebrow">Il menu</span>
+    <h2>Le nostre pizze</h2>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="menu-tab active" data-tab="antipasti">Antipasti</button>
+    <button class="menu-tab" data-tab="primi">Primi</button>
+    <button class="menu-tab" data-tab="secondi">Secondi</button>
+    <button class="menu-tab" data-tab="contorni">Contorni</button>
+    <button class="menu-tab" data-tab="pizze">Pizze</button>
+  </div>
+
+  <div class="menu-group active" data-group="antipasti">
+    <h3 class="display" style="font-size:1.15rem; color:var(--gold-bright); margin-bottom:0.8rem;">Di Terra</h3>
+    <div class="menu-item"><span class="name">Antipasto misto d'oca</span><span class="leader"></span><span class="desc">Salame cotto, salame crudo, mortadella, prosciutto e ciccioli</span><span class="price">€ 15</span></div>
+    <div class="menu-item"><span class="name">Tuorli croccanti</span><span class="leader"></span><span class="desc">Su crema di parmigiano e nido di asparagi</span><span class="price">€ 12</span></div>
+    <div class="menu-item"><span class="name">Tris di Terra</span><span class="leader"></span><span class="desc">Montanarina napoletana, bruschette con ragù bianco e prosciutto crudo e melone</span><span class="price">€ 15</span></div>
+    <div class="menu-item"><span class="name">Antipasto all'Italiana</span><span class="leader"></span><span class="desc">Tagliere di salumi misti, formaggi e confettura</span><span class="price">€ 12</span></div>
+    <div class="menu-item"><span class="name">Cestino fritto</span><span class="leader"></span><span class="desc">Olive all'ascolana, stick di mozzarella, nuggets di pollo e crocchette di patate</span><span class="price">€ 12</span></div>
+    <div class="menu-item"><span class="name">Tagliere di prosciutto crudo di Parma</span><span class="leader"></span><span class="desc">Con burrata affumicata e frittelle di pizza</span><span class="price">€ 15</span></div>
+
+    <h3 class="display" style="font-size:1.15rem; color:var(--gold-bright); margin:2rem 0 0.8rem;">Di Mare</h3>
+    <div class="menu-item"><span class="name">Gamberi lardati</span><span class="leader"></span><span class="desc">Con zucchine alla scapece, crema di parmigiano e cipolla caramellata</span><span class="price">€ 15</span></div>
+    <div class="menu-item"><span class="name">Crudité</span><span class="leader"></span><span class="desc">Ostriche, gamberi rossi e viola, tartare di gamberi rosa e carpaccio secondo pescato</span><span class="price">€ 30</span></div>
+    <div class="menu-item"><span class="name">Sfizi di mare</span><span class="leader"></span><span class="desc">Antipasto di pesce caldo e freddo</span><span class="price">€ 19</span></div>
+    <div class="menu-item"><span class="name">Polipo arrostito</span><span class="leader"></span><span class="desc">Su crema di patate arrosto, pomodorini confit e olio al rosmarino</span><span class="price">€ 16</span></div>
+    <div class="menu-item"><span class="name">Impepata di cozze alla marinara</span><span class="leader"></span><span class="desc"></span><span class="price">€ 12</span></div>
+    <div class="menu-item"><span class="name">Gratinato di mare al forno</span><span class="leader"></span><span class="desc"></span><span class="price">€ 15</span></div>
+    <div class="menu-item"><span class="name">La nostra insalata di mare</span><span class="leader"></span><span class="desc"></span><span class="price">€ 15</span></div>
+  </div>
+
+  <div class="menu-group" data-group="primi">
+    <h3 class="display" style="font-size:1.15rem; color:var(--gold-bright); margin-bottom:0.4rem;">Di Mare</h3>
+    <p style="color:var(--cream-dim); font-size:0.85rem; margin-bottom:0.8rem;">Paste fresche di nostra produzione</p>
+    <div class="menu-item"><span class="name">Spaghetti 1986</span><span class="leader"></span><span class="desc">Crema di pistacchio, tartare di gamberi e stracciatella</span><span class="price">€ 17</span></div>
+    <div class="menu-item"><span class="name">Gnocchi verdi</span><span class="leader"></span><span class="desc">Con gamberi e zucchine</span><span class="price">€ 15</span></div>
+    <div class="menu-item"><span class="name">Scialatielli corti allo scoglio</span><span class="leader"></span><span class="desc"></span><span class="price">€ 16</span></div>
+    <div class="menu-item"><span class="name">Linguine al granchio spolpato</span><span class="leader"></span><span class="desc"></span><span class="price">€ 17</span></div>
+    <div class="menu-item"><span class="name">Riso Carnaroli</span><span class="leader"></span><span class="desc">Con i frutti di mare</span><span class="price">€ 16</span></div>
+    <div class="menu-item"><span class="name">Scialatielli neri</span><span class="leader"></span><span class="desc">Con vongole, polipo e pomodorini gialli</span><span class="price">€ 18</span></div>
+    <p style="margin-top:1.5rem; color:var(--cream-dim); font-size:0.82rem;">* I primi di terra saranno aggiunti appena disponibili.</p>
+  </div>
+
+  <div class="menu-group" data-group="secondi">
+    <h3 class="display" style="font-size:1.15rem; color:var(--gold-bright); margin-bottom:0.8rem;">Di Terra</h3>
+    <div class="menu-item"><span class="name">Costolette di agnello scottadito</span><span class="leader"></span><span class="desc">Con spinaci all'olio</span><span class="price">€ 17</span></div>
+    <div class="menu-item"><span class="name">"Roma-burger" con patate fritte</span><span class="leader"></span><span class="desc">Hamburger di Fassona 200gr, insalata, pomodoro, provola, bacon, cipolla caramellata e salsa burger</span><span class="price">€ 15</span></div>
+    <div class="menu-item"><span class="name">Filetto di maiale bardato</span><span class="leader"></span><span class="desc">Con friarielli e composta di mele e zenzero</span><span class="price">€ 15</span></div>
+    <div class="menu-item"><span class="name">Tagliata di manzo scozzese IGP</span><span class="leader"></span><span class="desc">Con asparagi al burro e crema di parmigiano</span><span class="price">€ 19</span></div>
+    <div class="menu-item"><span class="name">Costata irlandese "Selezione Quinn" 500gr</span><span class="leader"></span><span class="desc">Con patate al forno</span><span class="price">€ 28</span></div>
+    <div class="menu-item"><span class="name">La nostra cotoletta di vitello</span><span class="leader"></span><span class="desc">Con patate fritte</span><span class="price">€ 15</span></div>
+
+    <h3 class="display" style="font-size:1.15rem; color:var(--gold-bright); margin:2rem 0 0.8rem;">Di Mare</h3>
+    <div class="menu-item"><span class="name">Bianco d'orata alla mediterranea</span><span class="leader"></span><span class="desc">Con pomodorini, patate, olive e capperi</span><span class="price">€ 16</span></div>
+    <div class="menu-item"><span class="name">Branzino al cartoccio</span><span class="leader"></span><span class="desc">Con frutti di mare e pomodorini</span><span class="price">€ 19</span></div>
+    <div class="menu-item"><span class="name">Tagliata di pesce spada</span><span class="leader"></span><span class="desc">Con spinaci saltati</span><span class="price">€ 18</span></div>
+    <div class="menu-item"><span class="name">Salmone in crosta di patate</span><span class="leader"></span><span class="desc">Con olive taggiasche</span><span class="price">€ 16</span></div>
+    <div class="menu-item"><span class="name">Grigliata mista di pesce</span><span class="leader"></span><span class="desc"></span><span class="price">€ 24</span></div>
+    <div class="menu-item"><span class="name">Frittura mista di pesce</span><span class="leader"></span><span class="desc">Con calamari, gamberi e paranza</span><span class="price">€ 17</span></div>
+    <div class="menu-item"><span class="name">Calamari e seppie alla piastra</span><span class="leader"></span><span class="desc"></span><span class="price">€ 18</span></div>
+  </div>
+
+  <div class="menu-group" data-group="contorni">
+    <div class="menu-item"><span class="name">Patatine fritte o al forno</span><span class="leader"></span><span class="desc"></span><span class="price">€ 5</span></div>
+    <div class="menu-item"><span class="name">Insalata mista o verde</span><span class="leader"></span><span class="desc"></span><span class="price">€ 5</span></div>
+    <div class="menu-item"><span class="name">Verdure alla griglia</span><span class="leader"></span><span class="desc"></span><span class="price">€ 5</span></div>
+    <div class="menu-item"><span class="name">Radicchio gratinato con provola</span><span class="leader"></span><span class="desc"></span><span class="price">€ 5</span></div>
+    <div class="menu-item"><span class="name">Spinaci al burro</span><span class="leader"></span><span class="desc"></span><span class="price">€ 5</span></div>
+    <div class="menu-item"><span class="name">Friarielli olio e peperoncino</span><span class="leader"></span><span class="desc"></span><span class="price">€ 5</span></div>
+  </div>
+
+  <div class="menu-group" data-group="pizze">
+    <p style="color:var(--cream-dim); font-size:0.85rem; margin-bottom:2rem;">Ogni pizza è disponibile in versione <strong style="color:var(--gold-bright);">Classica</strong> o <strong style="color:var(--gold-bright);">Schiacciata</strong> (più ampia e sottile), dove indicato.</p>
+
+    <h3 class="display" style="font-size:1.15rem; color:var(--gold-bright); margin-bottom:0.8rem;">Classiche</h3>
+    <div class="menu-item"><span class="name">Marinara</span><span class="leader"></span><span class="desc">Pomodoro, olio, aglio, origano</span><span class="price">€ 4,00<small>Schiacciata € 7,00</small></span></div>
+    <div class="menu-item"><span class="name">Margherita</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, basilico</span><span class="price">€ 5,00<small>Schiacciata € 8,00</small></span></div>
+    <div class="menu-item"><span class="name">Napoletana</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, acciughe, origano</span><span class="price">€ 7,00<small>Schiacciata € 10,00</small></span></div>
+    <div class="menu-item"><span class="name">Romana</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, acciughe, capperi, origano</span><span class="price">€ 7,50<small>Schiacciata € 10,50</small></span></div>
+    <div class="menu-item"><span class="name">Siciliana</span><span class="leader"></span><span class="desc">Pomodoro, acciughe, capperi, olive, origano</span><span class="price">€ 7,50<small>Schiacciata € 10,50</small></span></div>
+    <div class="menu-item"><span class="name">Pugliese</span><span class="leader"></span><span class="desc">Pomodoro, cipolla, grana</span><span class="price">€ 7,50<small>Schiacciata € 10,50</small></span></div>
+    <div class="menu-item"><span class="name">Prosciutto cotto</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, prosciutto cotto</span><span class="price">€ 7,00<small>Schiacciata € 10,00</small></span></div>
+    <div class="menu-item"><span class="name">Salame piccante</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, salame piccante</span><span class="price">€ 7,00<small>Schiacciata € 10,00</small></span></div>
+    <div class="menu-item"><span class="name">Salame dolce</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, salame dolce</span><span class="price">€ 7,00<small>Schiacciata € 10,00</small></span></div>
+    <div class="menu-item"><span class="name">Tonno e cipolle</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, tonno, cipolla</span><span class="price">€ 8,00<small>Schiacciata € 11,00</small></span></div>
+    <div class="menu-item"><span class="name">Rucola e grana</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, rucola, grana</span><span class="price">€ 7,50<small>Schiacciata € 10,50</small></span></div>
+    <div class="menu-item"><span class="name">Patatina</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, patatine fritte</span><span class="price">€ 7,50<small>Schiacciata € 10,50</small></span></div>
+    <div class="menu-item"><span class="name">Verdure</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, melanzane, peperoni, zucchine</span><span class="price">€ 8,00<small>Schiacciata € 11,00</small></span></div>
+    <div class="menu-item"><span class="name">Porcini</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, porcini</span><span class="price">€ 8,00<small>Schiacciata € 11,00</small></span></div>
+    <div class="menu-item"><span class="name">Capricciosa</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, prosciutto cotto, carciofi, funghi, capperi, acciughe</span><span class="price">€ 9,00<small>Schiacciata € 12,00</small></span></div>
+    <div class="menu-item"><span class="name">Mediterranea</span><span class="leader"></span><span class="desc">Pomodoro in cottura, in uscita mozzarella fiordilatte, pomodorini, acciughe, basilico</span><span class="price">€ 8,00<small>Schiacciata € 11,00</small></span></div>
+    <div class="menu-item"><span class="name">Caprese con crudo</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, pomodorini, prosciutto crudo</span><span class="price">€ 8,50<small>Schiacciata € 11,50</small></span></div>
+    <div class="menu-item"><span class="name">4 Stagioni</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, carciofi, funghi, prosciutto cotto</span><span class="price">€ 8,00<small>Schiacciata € 11,00</small></span></div>
+    <div class="menu-item"><span class="name">4 Formaggi</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, fontina, emmental, zola</span><span class="price">€ 8,00<small>Schiacciata € 11,00</small></span></div>
+    <div class="menu-item"><span class="name">Würstel e patatine</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, würstel, patatine fritte</span><span class="price">€ 8,50<small>Schiacciata € 11,50</small></span></div>
+    <div class="menu-item"><span class="name">Alla bufala</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella di bufala, pomodorini, basilico</span><span class="price">€ 8,00<small>Schiacciata € 11,00</small></span></div>
+
+    <h3 class="display" style="font-size:1.15rem; color:var(--gold-bright); margin:2rem 0 0.8rem;">Speciali</h3>
+    <div class="menu-item"><span class="name">Provola e radicchio</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, provola affumicata, radicchio</span><span class="price">€ 8,50<small>Schiacciata € 11,50</small></span></div>
+    <div class="menu-item"><span class="name">Provola e speck</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, provola affumicata, speck</span><span class="price">€ 8,50<small>Schiacciata € 11,50</small></span></div>
+    <div class="menu-item"><span class="name">Speck e brie</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, speck, brie</span><span class="price">€ 8,50<small>Schiacciata € 11,50</small></span></div>
+    <div class="menu-item"><span class="name">Panna e speck</span><span class="leader"></span><span class="desc">Panna, mozzarella, speck</span><span class="price">€ 8,50<small>Schiacciata € 11,50</small></span></div>
+    <div class="menu-item"><span class="name">Totó</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, provola affumicata, salsiccia, peperoni</span><span class="price">€ 9,00<small>Schiacciata € 12,00</small></span></div>
+    <div class="menu-item"><span class="name">Pesto e grana</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, pesto di basilico, scaglie di grana</span><span class="price">€ 8,00<small>Schiacciata € 11,00</small></span></div>
+    <div class="menu-item"><span class="name">Campagnola</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, funghi, mais, piselli</span><span class="price">€ 7,50<small>Schiacciata € 10,50</small></span></div>
+    <div class="menu-item"><span class="name">Zola e noci</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, zola, noci</span><span class="price">€ 8,50<small>Schiacciata € 11,50</small></span></div>
+    <div class="menu-item"><span class="name">Zola e pere</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, zola, pere</span><span class="price">€ 8,50<small>Schiacciata € 11,50</small></span></div>
+    <div class="menu-item"><span class="name">Golosa</span><span class="leader"></span><span class="desc">Mozzarella, salsiccia, patate al forno, crema di parmigiano</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">Salsiccia e friarielli</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, salsiccia, friarielli</span><span class="price">€ 8,00<small>Schiacciata € 11,00</small></span></div>
+    <div class="menu-item"><span class="name">Sfiziosa</span><span class="leader"></span><span class="desc">Mozzarella di bufala, pomodorini, rucola, scaglie di grana, glassa di aceto balsamico</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">La Bomba</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, zola, salame piccante, cipolla</span><span class="price">€ 9,00<small>Schiacciata € 12,00</small></span></div>
+    <div class="menu-item"><span class="name">Calamari</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, calamari fritti</span><span class="price">€ 12,00<small>Schiacciata € 15,00</small></span></div>
+    <div class="menu-item"><span class="name">Tramonti</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, pancetta, rucola</span><span class="price">€ 8,00<small>Schiacciata € 11,00</small></span></div>
+    <div class="menu-item"><span class="name">Dakota</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, salsiccia, zucchine, uovo</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">Notte e Dì</span><span class="leader"></span><span class="desc">Metà calzone, metà 4 stagioni</span><span class="price">€ 9,00</span></div>
+    <div class="menu-item"><span class="name">Calabrese</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, nduja, purè di patate, zola, olive</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">La Messicana</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, fagioli, nduja, cipolla, scaglie di grana</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">Salsiccia e purè</span><span class="leader"></span><span class="desc">Mozzarella, salsiccia, purè di patate, scaglie di grana</span><span class="price">€ 9,00<small>Schiacciata € 12,00</small></span></div>
+    <div class="menu-item"><span class="name">Supplì</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, porchetta, crocchette di patate, scaglie di grana</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">Del Pizzaiolo</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, porcini, pomodorini, prosciutto cotto</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">King</span><span class="leader"></span><span class="desc">Mozzarella, zucchine, pesto di basilico, ricotta, pepe</span><span class="price">€ 9,00<small>Schiacciata € 12,00</small></span></div>
+    <div class="menu-item"><span class="name">Saporita</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, melanzane, brie, prosciutto cotto</span><span class="price">€ 9,00<small>Schiacciata € 12,00</small></span></div>
+    <div class="menu-item"><span class="name">Roma</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, salame piccante, würstel, piselli, tonno</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">Raggio di sole</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, asparagi, uovo, scaglie di grana</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">Vastarè</span><span class="leader"></span><span class="desc">Mozzarella, panna, prosciutto cotto, mais</span><span class="price">€ 9,00<small>Schiacciata € 12,00</small></span></div>
+    <div class="menu-item"><span class="name">Valtellina</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, bresaola, fontina, rucola, pomodorini, scaglie di grana</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">Carbonara</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, uovo sbattuto, pancetta in cottura</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">Profumo di limone</span><span class="leader"></span><span class="desc">Mozzarella, pomodorini, bresaola, radicchio, scaglie di grana, scorza di limone</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">Burratina</span><span class="leader"></span><span class="desc">Pomodoro, burrata, prosciutto crudo, basilico</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">Mare e monti</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, gamberetti, funghi</span><span class="price">€ 12,00<small>Schiacciata € 15,00</small></span></div>
+    <div class="menu-item"><span class="name">Giro d'Italia</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, mortadella, burrata, granella di pistacchio</span><span class="price">€ 11,00<small>Schiacciata € 14,00</small></span></div>
+    <div class="menu-item"><span class="name">Pork</span><span class="leader"></span><span class="desc">Mozzarella, provola affumicata, porchetta, funghi porcini</span><span class="price">€ 11,00<small>Schiacciata € 14,00</small></span></div>
+    <div class="menu-item"><span class="name">Dadà</span><span class="leader"></span><span class="desc">Mozzarella fiordilatte, pesto di basilico, speck, scaglie di grana, glassa di aceto balsamico</span><span class="price">€ 11,00<small>Schiacciata € 14,00</small></span></div>
+    <div class="menu-item"><span class="name">Mimmo</span><span class="leader"></span><span class="desc">Mozzarella, prosciutto cotto, philadelphia, granella di nocciole, insalata</span><span class="price">€ 10,00<small>Schiacciata € 13,00</small></span></div>
+    <div class="menu-item"><span class="name">Allegra</span><span class="leader"></span><span class="desc">Mozzarella di bufala, friarielli, salame piccante, purè di patate, scaglie di grana</span><span class="price">€ 11,00<small>Schiacciata € 14,00</small></span></div>
+    <div class="menu-item"><span class="name">Pescatora</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, polipo, gamberetti, polpa di granchio, cozze</span><span class="price">€ 14,00<small>Schiacciata € 17,00</small></span></div>
+    <div class="menu-item"><span class="name">Sorrentina</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, polipo a fette, rucola</span><span class="price">€ 14,00<small>Schiacciata € 17,00</small></span></div>
+    <div class="menu-item"><span class="name">Polipo e patate</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, polipo a fette, patate al forno</span><span class="price">€ 14,00<small>Schiacciata € 17,00</small></span></div>
+    <div class="menu-item"><span class="name">Philadelphia</span><span class="leader"></span><span class="desc">Mozzarella, gamberetti, philadelphia, zucchine, pomodorini</span><span class="price">€ 13,00<small>Schiacciata € 16,00</small></span></div>
+    <div class="menu-item"><span class="name">Fumè</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, provola affumicata, salmone affumicato</span><span class="price">€ 14,00<small>Schiacciata € 17,00</small></span></div>
+    <div class="menu-item"><span class="name">Positano</span><span class="leader"></span><span class="desc">Pomodoro, salmone affumicato, burrata, rucola, olive</span><span class="price">€ 14,00<small>Schiacciata € 17,00</small></span></div>
+
+    <h3 class="display" style="font-size:1.15rem; color:var(--gold-bright); margin:2rem 0 0.8rem;">Le Nostre</h3>
+    <div class="menu-item"><span class="name">Mario</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, zola, salame d'oca</span><span class="price">€ 12,00<small>Schiacciata € 15,00</small></span></div>
+    <div class="menu-item"><span class="name">Mortara</span><span class="leader"></span><span class="desc">Mozzarella fiordilatte, carciofi grigliati, salame d'oca</span><span class="price">€ 12,00<small>Schiacciata € 15,00</small></span></div>
+    <div class="menu-item"><span class="name">La Lomellina</span><span class="leader"></span><span class="desc">Focaccia con pomodorini, salame d'oca, rucola</span><span class="price">€ 11,00</span></div>
+
+    <h3 class="display" style="font-size:1.15rem; color:var(--gold-bright); margin:2rem 0 0.8rem;">Calzoni</h3>
+    <div class="menu-item"><span class="name">Calzone classico</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, prosciutto cotto</span><span class="price">€ 7,50</span></div>
+    <div class="menu-item"><span class="name">Calzone farcito</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, prosciutto cotto, carciofi, funghi</span><span class="price">€ 8,50</span></div>
+    <div class="menu-item"><span class="name">Calzone ortolano</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, melanzane, peperoni, zucchine</span><span class="price">€ 8,50</span></div>
+    <div class="menu-item"><span class="name">Calzone fantasia</span><span class="leader"></span><span class="desc">Farcitura a piacere del pizzaiolo</span><span class="price">€ 10,00</span></div>
+    <div class="menu-item"><span class="name">Soufflè</span><span class="leader"></span><span class="desc">Doppia pasta con pomodoro, mozzarella, prosciutto cotto, funghi, carciofi, uovo</span><span class="price">€ 15,00</span></div>
+
+    <h3 class="display" style="font-size:1.15rem; color:var(--gold-bright); margin:2rem 0 0.8rem;">Focacce</h3>
+    <div class="menu-item"><span class="name">Boscaiola</span><span class="leader"></span><span class="desc">Focaccia con pomodorini, melanzane, zucchine, peperoni</span><span class="price">€ 7,50</span></div>
+    <div class="menu-item"><span class="name">Primavera</span><span class="leader"></span><span class="desc">Focaccia con prosciutto crudo, mozzarella fiordilatte, pomodorini</span><span class="price">€ 8,50</span></div>
+    <div class="menu-item"><span class="name">Estate</span><span class="leader"></span><span class="desc">Focaccia con insalata, pomodorini, tonno, mozzarella fiordilatte</span><span class="price">€ 8,00</span></div>
+    <div class="menu-item"><span class="name">Italiana</span><span class="leader"></span><span class="desc">Focaccia con bresaola, pomodorini, scaglie di grana</span><span class="price">€ 8,00</span></div>
+    <div class="menu-item"><span class="name">Guido</span><span class="leader"></span><span class="desc">Focaccia con polipo a fette, pomodorini, scaglie di grana</span><span class="price">€ 13,00</span></div>
+
+    <h3 class="display" style="font-size:1.15rem; color:var(--gold-bright); margin:2rem 0 0.8rem;">Formati speciali</h3>
+    <p style="color:var(--cream-dim); font-size:0.85rem; margin-bottom:1rem;">Oltre al classico impasto, disponibili anche pizze con farina di kamut o farina integrale (+ € 2,00). Pizza con cornicione ripieno (+ € 4,00) — il classico è ripieno di ricotta; altri esempi: provola e prosciutto, brie e salame piccante, gorgonzola e noci, ricotta e scorza di limone.</p>
+    <div class="menu-item"><span class="name">Mezzo metro Margherita</span><span class="leader"></span><span class="desc">Fino a tre gusti diversi per condividere</span><span class="price">€ 12,00</span></div>
+    <div class="menu-item"><span class="name">Mezzo metro farcito</span><span class="leader"></span><span class="desc">Fino a tre gusti diversi per condividere</span><span class="price">€ 17,00 – 30,00</span></div>
+    <div class="menu-item"><span class="name">Fritta Margherita</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, basilico</span><span class="price">€ 8,00</span></div>
+    <div class="menu-item"><span class="name">Fritta Delicata</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, provola affumicata, prosciutto cotto</span><span class="price">€ 10,00</span></div>
+    <div class="menu-item"><span class="name">Fritta Capatosta</span><span class="leader"></span><span class="desc">Pomodoro, mozzarella, ricotta, salame piccante</span><span class="price">€ 10,00</span></div>
+  </div>
+</section>
+
+<section class="strip" id="galleria">
+  <span class="eyebrow">L'esperienza</span>
+  <h2 class="display" style="margin-top:0.8rem; font-size:clamp(1.8rem,3.5vw,2.6rem);">Cotta a legna,<br>servita con cura</h2>
+  <div class="strip-grid">
+    <div class="strip-cell">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#c9a24b" stroke-width="1.4"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="4" fill="#c9a24b" stroke="none"/><path d="M32 14 L34 26 M32 50 L30 38 M14 32 L26 30 M50 32 L38 34" /></svg>
+    </div>
+    <div class="strip-cell">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#c9a24b" stroke-width="1.4"><path d="M14 44 Q32 16 50 44 Z"/><path d="M14 44 L50 44" /><circle cx="26" cy="36" r="1.6" fill="#c9a24b" stroke="none"/><circle cx="36" cy="32" r="1.6" fill="#c9a24b" stroke="none"/><circle cx="30" cy="26" r="1.6" fill="#c9a24b" stroke="none"/></svg>
+    </div>
+    <div class="strip-cell">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#c9a24b" stroke-width="1.4"><rect x="16" y="20" width="32" height="26" rx="2"/><path d="M16 28 H48 M24 20 V46 M40 20 V46"/></svg>
+    </div>
+    <div class="strip-cell">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#c9a24b" stroke-width="1.4"><path d="M20 44 C20 30 26 18 32 14 C38 18 44 30 44 44 Z"/><path d="M20 44 H44"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="info-col">
+    <span class="eyebrow">Contatti</span>
+    <h2 style="margin:0.8rem 0 2rem;">Vieni a trovarci</h2>
+    <div class="info-row"><span>Indirizzo</span><span>Corso Mazzini 3, Mortara (PV)</span></div>
+    <div class="info-row"><span>Telefono</span><span><a href="tel:+390000000000">0384 000000</a></span></div>
+    <div class="info-row"><span>Email</span><span><a href="mailto:info@romapizza-mortara.it">info@romapizza-mortara.it</a></span></div>
+    <div class="info-row"><span>Asporto</span><span>Disponibile</span></div>
+    <div class="info-row"><span>Domicilio</span><span>Zona Mortara e dintorni</span></div>
+  </div>
+  <div class="info-col">
+    <span class="eyebrow">Orari</span>
+    <h2 style="margin:0.8rem 0 2rem;">Quando siamo aperti</h2>
+    <div class="info-row"><span>Lun – Ven</span><span>18:30 – 22:30</span></div>
+    <div class="info-row"><span>Sabato</span><span>18:30 – 23:00</span></div>
+    <div class="info-row"><span>Domenica</span><span>12:00 – 14:30 / 18:30 – 22:30</span></div>
+    <div class="info-row"><span>Mercoledì</span><span>Chiuso</span></div>
+    <div class="map-frame">
+      <iframe src="https://www.google.com/maps?q=Corso+Mazzini+3,+27036+Mortara+PV&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand"><span>R.MA</span><span class="dot" style="color:var(--gold);">·</span><span>RISTORANTE PIZZERIA</span></div>
+  <div>Corso Mazzini 3, Mortara (PV) — © <span id="year"></span> R.MA Ristorante Pizzeria</div>
+  <a href="#" class="to-top">TORNA SU ↑</a>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mainNav.classList.remove('open')));
+
+  const tabs = document.querySelectorAll('.menu-tab');
+  const groups = document.querySelectorAll('.menu-group');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      groups.forEach(g => g.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector('.menu-group[data-group="' + tab.dataset.tab + '"]').classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
